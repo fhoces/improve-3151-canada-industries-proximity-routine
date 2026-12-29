@@ -1,0 +1,38 @@
+Checks of the build against Figure 3 (reading of the vector drawing; band alone, 4 percent)
+
+industry                                           x fig  x ours     gap        y fig  y ours     gap
+Agriculture, forestry, fishing and hunting        0.5559  0.5515   -0.8% pass  3.0389  3.0341   -0.2% pass
+Professional, scientific and technical services   0.1571  0.1595   +1.5% pass  3.0918  3.0861   -0.2% pass
+Finance, insurance, and management                0.3128  0.3157   +0.9% pass  3.1092  3.0818   -0.9% pass
+Real estate                                       0.4896  0.4941   +0.9% pass  3.1369  3.1322   -0.1% pass
+Mining, oil and gas                               0.6384  0.6313   -1.1% pass  3.1719  3.2293   +1.8% pass
+Utilities                                         0.4774  0.4726   -1.0% pass  3.2277  3.2337   +0.2% pass
+Transportation and warehousing                    0.7587  0.7639   +0.7% pass  3.2420  3.2542   +0.4% pass
+Information and cultural industries               0.2651  0.2676   +0.9% pass  3.2513  3.2601   +0.3% pass
+Wholesale trade                                   0.5689  0.5669   -0.4% pass  3.2720  3.2718   -0.0% pass
+Public administration                             0.2192  0.2167   -1.1% pass  3.3145  3.2749   -1.2% pass
+Manufacturing                                     0.6891  0.6952   +0.9% pass  3.3165  3.3204   +0.1% pass
+Administrative and support, waste management      0.3413  0.3469   +1.6% pass  3.3662  3.3515   -0.4% pass
+Arts, entertainment and recreation                0.1645  0.1622   -1.4% pass  3.3829  3.3742   -0.3% pass
+Construction                                      0.7724  0.7677   -0.6% pass  3.3866  3.3883   +0.1% pass
+Other services                                    0.3092  0.3085   -0.2% pass  3.4867  3.4890   +0.1% pass
+Retail trade                                      0.6681  0.6657   -0.4% pass  3.5397  3.5390   -0.0% pass
+Accommodation and food services                   0.0954  0.0921   -3.5% pass  3.5598  3.5577   -0.1% pass
+Educational                                       0.0485  0.0491   +1.2% pass  3.6657  3.6727   +0.2% pass
+Health care and social assistance                 0.0748  0.0749   +0.1% pass  3.9450  3.9508   +0.1% pass
+
+workers in the 19 industries 18796405 against the Canada rows of the count file 18796405: pass
+NAICS sectors joined only as in Figure 3 (31-33, 44-45, 48-49, 52 with 55): pass
+x inside the band: 19 of 19; y inside the band: 19 of 19
+MAIN OUTPUT (all 38 coordinates inside the band): MATCH
+
+Side check, descriptive rule x >= 0.55 and y >= 3.2 (fitted to the reading, not the author's):
+  on the reading: the five named
+  on our points:  FAIL ['Construction', 'Manufacturing', 'Mining, oil and gas', 'Retail trade', 'Transportation and warehousing', 'Wholesale trade']
+  rank of the five named among 19 (1 = highest): routine share figure/ours, proximity figure/ours
+    Retail trade                        4/ 4    4/ 4
+    Construction                        1/ 1    6/ 6
+    Manufacturing                       3/ 3    9/ 9
+    Wholesale trade                     6/ 6   11/11
+    Transportation and warehousing      2/ 2   13/13
+  rank correlation over the 19, figure against ours: x 1.000, y 0.998

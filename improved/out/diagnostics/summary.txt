@@ -1,0 +1,2 @@
+D2_group40 x inside the band: 19 of 19; y inside the band: 19 of 19 | main: MATCH
+D3_as_typeset x inside the band: 7 of 19; y inside the band: 13 of 19 | main: MISS

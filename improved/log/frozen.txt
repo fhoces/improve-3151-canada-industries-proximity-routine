@@ -1,0 +1,91 @@
+Frozen note, study 3151: Blit (2020), Automation and Reallocation: Will COVID-19 Usher in the Future of Work? Canadian Public Policy 46(S2), S192-S202
+Written before any result of ours was computed. Clock (from the command date): Tue Dec 29 11:25:56 PST 2026
+
+MAIN OUTPUT
+- Figure 3 (page S198): for each of 19 NAICS industry groups of Canada, x = fraction of workers in routine occupations and
+  y = average physical proximity score of the occupations of the industry (VSE scale 1 to 5). 38 coordinates.
+- The text (page S197) reads the five industries most likely to be transformed off the upper right of the chart: retail trade,
+  construction, manufacturing, wholesale trade, transportation (and warehousing). No rule joins the two measures.
+- The level rests on Figure 3 (a result about automation). The other result of the paper (recessions and routine employment,
+  Figure 1) is not about automation as a cause and is not built here.
+
+TARGET (read off the figure; no printed digits)
+- The figure is vector art in the article PDF. Each marker is a small filled circle. Its centre is mapped to data units with the
+  axis ticks of the same drawing (x: tick 0 at 206.82 pt, tick 1.0 at 424.02 pt; y: tick 3.0 at 218.88 pt, tick 4.0 at 71.88 pt).
+  Names are given to the markers by the label printed beside each one (labels are outlines, matched by eye on a rendering).
+  The reading is in test/figure3_reading.tsv and test/read_figure3.py only. It is never used by code/.
+
+MATCH RULE (in full)
+- "Band alone" (the project lead's ruling of 29 December 2026, row 1859): a target read off a figure, with no printed digits:
+  the 4 percent band alone decides; no rounding test. A coordinate matches when |ours - reading| <= 0.04 * |reading|.
+- The main output matches when all 38 coordinates match. Otherwise it is a miss; the number of coordinates inside the band is
+  reported, by axis.
+- Side check (does not carry the level): do our points put the five named industries where the text says? The text gives no rule.
+  A descriptive rule that reproduces the five names on the reading of the figure is: x >= 0.55 and y >= 3.2 (derived from the
+  reading, so it is a description, not the author's rule). Applied to our points: are exactly the five named industries selected?
+  Also reported: the rank of each of the five by x and by y among the 19.
+
+INPUTS
+1. Proximity score by 4-digit NOC 2016 occupation: Vancouver School of Economics COVID-19 Nature of Work Risk Team, public repository
+   https://github.com/pbaylis/vse-risk-tool, file data/input/occ_4_digit_job.csv, column proximity, commit
+   c4f4066bb2dfe3c302612613502453f1a0c2e32c (head of master), 74786 bytes, sha256 d08b3e41...d670ce2 (see inputs/SOURCES.tsv).
+   497 occupations. The same column in the commit of 31 May 2020 (ca84fbba) is identical for all 497 (checked before any result).
+   The paper cites this team's tool and user guide of 14 May 2020 (note 6).
+2. Employment counts by 4-digit NOC x 3-digit NAICS, Canada: same repository and commit, data/input/occ_4_digit_ind_3_digit.csv,
+   rows with province "CA", column n_workers_weighted_round. Source "Census" in the team's dictionary: 2016 Census of Population,
+   weighted and rounded, released by Statistics Canada to the team (user guide, section 2). 15558 rows for CA, 500 occupations,
+   101 subsectors. 1201896 bytes.
+3. Routine or non-routine group of each 2-digit NOC group: Table A.1 of the paper (page S202), read from the paper (see C3).
+
+THE PAPER'S OWN FILE, NOT USED
+- The paper says the counts by occupation and industry come from the 2016 Census Public Use Microdata File (individuals file,
+  Statistics Canada catalogue 98M0001X). www150.statcan.gc.ca and www12.statcan.gc.ca answer the script with a security check (403):
+  "for the browser". Its size could not be read from the server. Input 2 stands in for it (C1).
+
+CHOICES (option chosen, why)
+C1 Weights: input 2 (2016 Census counts at NOC4 x NAICS3, the Vancouver team's release), in place of the PUMF named in the paper,
+   which the script cannot reach. Same census, same year, a larger sample of it. The universe of "workers" in input 2 is not stated
+   further by the team; the paper says "individuals employed". Mark: weights from the census tabulation of the Vancouver team.
+C2 Level of occupation for the proximity average: 4-digit NOC. y(industry) = sum over NOC4 of n * proximity / sum of n over NOC4 with a
+   score, n = workers of that NOC4 in the industry. This is the paper's sentence read literally ("weighted average of the level of
+   exposure ... faced by each occupation employed in that industry", weights = share of the industry's workers in each occupation).
+   The PUMF may carry occupation only at a coarser level; that step of the author is not stated. Diagnostic only, after the result:
+   (D2) average proximity first to the 40 groups of Table A.1 with national counts, then weight the 40 groups by industry shares.
+C3 Table A.1 as read: Routine = 13, 14, 15, 62, 64 (cognitive) and 66, 72, 73, 74, 75, 76, 82, 84, 86, 92, 94, 95, 96 (manual).
+   Non-routine = 00, 01-05, 06, 07-09, 11, 12, 21, 22, 30, 31, 32, 40, 41, 42, 51, 52 (cognitive) and 34, 43, 44, 63, 65, 67 (manual).
+   Why: as typeset, the routine column of the manual row stops at 76 and 82 to 96 sit in the non-routine column. The paper says the
+   categories follow Table A.1 of Cortes et al. (2014), where production, extraction, construction, repair and transport occupations
+   are routine manual and service occupations are non-routine manual; and the text names manufacturing among industries with "many
+   routine tasks", which cannot hold if 92 to 96 are non-routine. So the break of the typeset column is read as a layout break after 76:
+   the six service groups (34, 43, 44, 63, 65, 67) are non-routine manual, all others of the manual row routine.
+   DISCLOSED: I had seen Figure 3 (and that agriculture, mining and manufacturing sit at x of 0.55 to 0.69) before choosing. The natural
+   resource groups 82, 84, 86 are the least sure part of this reading (note 3 of the paper: majority rule over 4-digit codes).
+   Diagnostic only, after the result: (D3) Table A.1 exactly as typeset (82 to 96 non-routine).
+C4 2-digit group of a NOC4 code: first two digits of the code padded to 4 digits (file stores 0012 as 12). Groups 01-05 and 07-09 are
+   joined as in Table A.1 (both non-routine, so this does not move x).
+C5 Industries: 19 groups from the first two digits of NAICS (3-digit codes in input 2): 11 agriculture; 21 mining, oil and gas;
+   22 utilities; 23 construction; 31-33 manufacturing; 41 wholesale; 44-45 retail; 48-49 transportation and warehousing;
+   51 information and cultural; 52 and 55 finance, insurance, and management (the figure's label joins them, as the PUMF does);
+   53 real estate; 54 professional, scientific and technical; 56 administrative and support, waste management; 61 educational;
+   62 health care and social assistance; 71 arts, entertainment and recreation; 72 accommodation and food; 81 other services;
+   91 public administration. Any code outside: stop with an error.
+C6 Occupations without a proximity score (input 2 has 500 occupations, input 1 has 497): dropped from the proximity average only,
+   with their counts written to out/; kept in the routine share (their 2-digit group is in Table A.1).
+C7 Province: rows "CA" only (the provincial rows are parts of it).
+C8 Face-to-face (Figure 4) is not built: the level rests on Figure 3, which the text reads.
+
+TESTS THAT MUST FAIL (planted errors, run in test/)
+T1 wrong aggregation: unweighted mean of the proximity of the occupations present in an industry, in place of the employment-weighted
+   mean: must move several y outside the band.
+T2 wrong merge key: 2-digit group taken from the unpadded code (12 -> "12" in place of "00"): routine shares must move outside the band
+   or the coverage check must fail.
+T3 wrong filter: keep all provinces rows together with CA: the total-count check (sum of weights = sum of CA rows) must fail.
+T4 wrong industry key: NAICS 55 left out of the finance group (20 groups): the structure check (19 groups, names) must fail.
+T5 wrong routine set: Table A.1 as typeset (D3) must move the x of agriculture, mining and manufacturing outside the band.
+Planted errors are checked to fail before the second check.
+
+WHAT I HAD SEEN BEFORE WRITING THIS
+- Figure 3 and its precise reading (test/figure3_reading.tsv), Table A.1 as rendered, the column names, row counts, codes and coverage of
+  inputs 1 and 2 (three occupations without a score: 0011, 0433, 4313). No industry value of ours was computed.
+
+ADDED Tue Dec 29 11:26:40 PST 2026: correction of a typing slip above, nothing else changed: the sha256 of input 1 ends ...d674ce2 (inputs/SOURCES.tsv has it in full), not ...d670ce2.

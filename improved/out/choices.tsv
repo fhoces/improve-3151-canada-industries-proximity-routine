@@ -1,0 +1,9 @@
+choice	option_used	place_in_paper	alternatives_and_effect
+C1 weights	2016 Census counts of workers by 4-digit NOC and 3-digit NAICS, Canada, released by the Vancouver School of Economics team (column n_workers_weighted_round)	page S197 (counts from the 2016 Census Public Use Microdata File)	the public use file itself: its site refuses scripts; not run
+C2 occupation level of the proximity average	frozen: 4-digit NOC weighted by the industry's own counts (miss, 13 of 19 y inside the band)	page S197, weighted average over each occupation employed in the industry	D2: scores first averaged to the 40 groups of Table A.1 with national counts, then weighted by industry shares: all 38 coordinates inside the band (written before any run as a diagnostic; result seen after the miss)
+C3 reading of Table A.1	the six service groups (34, 43, 44, 63, 65, 67) non-routine manual; 66, 72 to 76, 82, 84, 86, 92, 94, 95, 96 routine manual	page S202 and note 3 (Cortes et al. 2014)	D3: as typeset (82 to 96 non-routine): 7 of 19 x inside the band
+C4 2-digit group of a 4-digit code	first two digits of the code padded to four digits; 01-05 and 07-09 joined	Table A.1	none
+C5 industry groups	19 groups by 2-digit NAICS, 52 and 55 joined	Figure 3 labels	none
+C6 occupations without a proximity score	0011, 0433, 4313 (58345 workers, 0.31 percent, mostly public administration) left out of the proximity average only	not stated	kept in the routine share
+C7 province rows	Canada rows only	the paper is national	none
+C8 face-to-face (Figure 4)	not built	pages S197 to S198	the level rests on Figure 3

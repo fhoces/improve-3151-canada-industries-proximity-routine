@@ -1,0 +1,20 @@
+industry	x_routine_share	y_proximity	workers	workers_without_score
+Accommodation and food services	0.0921	3.5577	1364650	0
+Administrative and support, waste management	0.3469	3.3515	848275	0
+Agriculture, forestry, fishing and hunting	0.5515	3.0341	461670	0
+Arts, entertainment and recreation	0.1622	3.3742	401995	0
+Construction	0.7677	3.3883	1402055	0
+Educational	0.0491	3.6727	1428395	0
+Finance, insurance, and management	0.3157	3.0818	833960	0
+Health care and social assistance	0.0749	3.9508	2214900	0
+Information and cultural industries	0.2676	3.2601	417875	0
+Manufacturing	0.6952	3.3204	1562260	0
+Mining, oil and gas	0.6313	3.2293	272140	0
+Other services	0.3085	3.4890	844010	0
+Professional, scientific and technical services	0.1595	3.0861	1400995	0
+Public administration	0.2167	3.2749	1146830	0
+Real estate	0.4941	3.1322	342560	0
+Retail trade	0.6657	3.5390	2187510	0
+Transportation and warehousing	0.7639	3.2542	878760	0
+Utilities	0.4726	3.2337	136290	0
+Wholesale trade	0.5669	3.2718	651275	0

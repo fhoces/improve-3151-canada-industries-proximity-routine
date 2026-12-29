@@ -1,0 +1,20 @@
+industry	x_routine_share	y_proximity	x_pt	y_pt
+Agriculture, forestry, fishing and hunting	0.5559	3.0389	327.57	213.16
+Professional, scientific and technical services	0.1571	3.0918	240.95	205.39
+Finance, insurance, and management	0.3128	3.1092	274.75	202.83
+Real estate	0.4896	3.1369	313.16	198.76
+Mining, oil and gas	0.6384	3.1719	345.47	193.61
+Utilities	0.4774	3.2277	310.51	185.41
+Transportation and warehousing	0.7587	3.2420	371.62	183.3
+Information and cultural industries	0.2651	3.2513	264.4	181.94
+Wholesale trade	0.5689	3.2720	330.39	178.9
+Public administration	0.2192	3.3145	254.44	172.65
+Manufacturing	0.6891	3.3165	356.49	172.35
+Administrative and support, waste management	0.3413	3.3662	280.95	165.05
+Arts, entertainment and recreation	0.1645	3.3829	242.54	162.59
+Construction	0.7724	3.3866	374.58	162.05
+Other services	0.3092	3.4867	273.97	147.33
+Retail trade	0.6681	3.5397	351.93	139.55
+Accommodation and food services	0.0954	3.5598	227.55	136.59
+Educational	0.0485	3.6657	217.36	121.02
+Health care and social assistance	0.0748	3.9450	223.07	79.96

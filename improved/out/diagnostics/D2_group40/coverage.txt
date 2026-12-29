@@ -1,0 +1,8 @@
+rows in count file (all provinces): 73219
+rows kept (CA): 15558
+workers (CA): 18796405
+occupations (CA): 500
+occupations without a proximity score: []
+workers without a proximity score: 0 (0.0000% of all)
+proximity level: group40; Table A.1 reading: layout_break
+routine groups: ['13', '14', '15', '62', '64', '66', '72', '73', '74', '75', '76', '82', '84', '86', '92', '94', '95', '96']
