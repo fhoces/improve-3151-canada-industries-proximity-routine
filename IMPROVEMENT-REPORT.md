@@ -5,8 +5,8 @@
 | Study | Automation and Reallocation: Will COVID-19 Usher in the Future of Work? |
 | Authors | Joel Blit, 2020 |
 | Version used | Journal article, Canadian Public Policy 46(S2), S192-S202, https://doi.org/10.3138/cpp.2020-065 |
-| Census score before | 3 of 7: method described in detail (a public score of physical closeness at work and the share of workers in routine jobs, both averaged by industry with census data); no code or data published |
-| Census score after | 6 of 7: Figure 3 rebuilt from public files; all 19 industries fall within 4 percent of the figure on both axes when closeness is first averaged to the 40 occupation groups of the paper; marks "form chosen after the miss" and "weights from the 2016 Census counts released by the Vancouver School of Economics team, not the public use file the paper names". The form fixed in advance (closeness averaged over 4-digit occupations) misses on 6 of 19 industries, which alone would give 5 |
+| Census score before | 2 of 6: method described in detail (a public score of physical closeness at work and the share of workers in routine jobs, both averaged by industry with census data); no code or data published |
+| Census score after | 5 of 6: Figure 3 rebuilt from public files; all 19 industries fall within 4 percent of the figure on both axes when closeness is first averaged to the 40 occupation groups of the paper; marks "form chosen after the miss" and "weights from the 2016 Census counts released by the Vancouver School of Economics team, not the public use file the paper names". The form fixed in advance (closeness averaged over 4-digit occupations) misses on 6 of 19 industries, which alone would give 5 |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 5.87 dollars at API list prices: 3.17 for the searches, the code and its checks and 2.70 for the second check and this repository |
